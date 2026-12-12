@@ -8,9 +8,15 @@ Yufan Yao · DSCI 552 · GitHub: yufanyao-cloud
 
 From the DSCI 552 course site, open the data attachments provided with the Final Project and download `seg_train.zip` and `seg_test.zip`. Access may require a course login. The archives and trained checkpoints are stored outside this repository.
 
-Extract both archives to a temporary folder. Copy the training images into `data/train/<class>/` and the test images into `data/test/<class>/` in the repository root. Place images directly in their class folders. For example, the training archive entry `seg_train/buildings/buildings/0.jpg` becomes `data/train/buildings/0.jpg`, and the test archive entry `sea/24044.jpg` becomes `data/test/sea/24044.jpg`.
+Keep the archive contents as supplied. Extract `seg_train.zip` directly into `DATA_DIR` because it already contains a top-level `seg_train` folder. Extract `seg_test.zip` into a `seg_test` folder inside `DATA_DIR` because that archive opens directly to the class folders. Leave every extracted directory and filename unchanged.
 
-Both splits must contain these seven class folders: `buildings`, `desert`, `forest`, `glacier`, `mountain`, `sea`, and `street`. Use the course-provided train and test split. The notebook creates the validation split from the training images.
+```text
+DATA_DIR/
+  seg_train/buildings/buildings/0.jpg
+  seg_test/sea/24044.jpg
+```
+
+Set `DATA_DIR` near the top of the notebook to the parent of `seg_train` and `seg_test`. It defaults to the repository's `data` folder and can point to an absolute path on a local or mounted drive. Both splits contain the seven course classes. The notebook creates validation data from the training split.
 
 ## Reproduce the training run
 
